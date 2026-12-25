@@ -9,13 +9,15 @@
   "stem": "Microsoft Zira Desktop",
   "spreeksnelheid": -1,
   "fonetisch": false,
-  "volume": 0.4,
   "voorloop_sec": 0.3,
+  "volume": 0.4,
   "max_leeftijd_min": 10,
   "herhaal_blok_uren": 4,
   "marge_na_uitzending_sec": 2,
+  "room_id": "88208",
   "wacht_na_ontkoppelen_sec": 2,
-  "room_id": "",
+  "verbind_pogingen": 6,
+  "pauze_verbinden_sec": 1,
   "automatisch": true,
   "knop_test": {
     "venster": "Settings",
@@ -29,7 +31,5 @@
     22050,
     1,
     1
-  ],
-  "verbind_pogingen": 6,
-  "pauze_verbinden_sec": 5
+  ]
 }

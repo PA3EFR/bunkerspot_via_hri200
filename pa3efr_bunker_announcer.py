@@ -744,7 +744,7 @@ class App:
         if zenden and not self.cfg["knop_test"]:
             self.log("Eerst de Test-knop aanleren.")
             return
-        voorbeeld = {"call": "M0ABC", "freq": 7.144, "mode": "SSB"}
+        voorbeeld = {"call": "M0NOP", "freq": 7.123, "mode": "SSB"}
         self.plan(0, soort, spot=voorbeeld, uur=dt.datetime.now().hour,
                   zenden=zenden, proef=True)
 
