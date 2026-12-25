@@ -1,0 +1,25 @@
+{
+  "api_url": "https://api.wwbota.org/spots/?age=1",
+  "node": "PA3EFR",
+  "freq_min": 7,
+  "freq_max": 7.2,
+  "modes": [
+    "SSB"
+  ],
+  "voice": "Microsoft Zira Desktop",
+  "speech_rate": -1,
+  "phonetic": false,
+  "lead_in_sec": 0.3,
+  "volume": 0.4,
+  "max_age_min": 10,
+  "repeat_block_hours": 4,
+  "post_tx_margin_sec": 2,
+  "room_id": "",
+  "wait_after_disconnect_sec": 2,
+  "connect_attempts": 6,
+  "connect_pause_sec": 1,
+  "automatic": false,
+  "button_test": null,
+  "button_stop": null,
+  "wav_format": null
+}
