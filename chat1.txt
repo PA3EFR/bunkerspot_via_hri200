@@ -1,0 +1,674 @@
+Ik heb thuis een pc staan met WIRES-X software daarpop. Deze is aangelosten op een HRI-200 van yaesu welke weer is aangelosten op en een FT-8900 om lokaal op VHF een uitzending te kunnen plegen. Elk uur zorgt dit systeem ervoor via een announce instelling dat er wordt medegedeeld dat de node van PA3EFR (ikzelf) is aangesloten op een room-number en hoeveel aangelosten amateurs er in die room is. Kan ik via datzelfde announce systeem ook een spot van een cluster laten omroepen?
+Ja, dat is in principe mogelijk! En ik zie zelfs een interessante mogelijkheid binnen de bestaande WIRES-X-software van Yaesu.
+
+Ik heb de officiële HRI-200-handleiding erbij gepakt. Er is namelijk een functie die hiervoor interessant kan zijn: Sound settings → ID → WAVE FILE.
+
+1. Wat kan de standaard WIRES-X-software?
+In de analoge modus heeft WIRES-X twee relevante instellingen:
+
+Announcement: de ingebouwde meldingen over verbindingen, Room IN/OUT en het aantal aangesloten nodes.
+
+Sound settings → ID: hiermee kun je periodiek een geluidsbestand laten uitzenden.
+
+Bij de ID-functie kun je kiezen uit:
+
+OFF
+
+WAVE FILE
+
+CW
+
+VOICE
+
+De intervaltijd is instelbaar tussen 5 en 60 minuten. Dit staat beschreven op pagina 85 en 86 van de officiële Yaesu-handleiding. 
+
+yaesu.com
++1
+
+WiRES-II Ver.3.22
+2. Een cluster-spot laten omroepen
+Wat ik zou willen bouwen voor jouw PA3EFR-node is het volgende:
+
+DX Cluster
+
+Nieuwe spots ophalen via internet
+Windows-programma
+
+Spot uitlezen en omzetten naar gesproken tekst
+WAV-bestand genereren
+
+Bijvoorbeeld: DX spot 14.195 MHz, station PA0XYZ, uit Japan.
+HRI-200 → FT-8900
+
+Gesproken DX-spot via jouw lokale VHF-node
+Het idee is dat een programma automatisch de DX-cluster uitleest, de informatie omzet naar spraak en een WAV-bestand maakt.
+
+Dat bestand zou vervolgens door de periodieke ID-functie van WIRES-X kunnen worden afgespeeld. Of de software een tijdens bedrijf bijgewerkt WAV-bestand telkens opnieuw inleest, moeten we eerst testen. Dat is niet expliciet gegarandeerd in de handleiding.
+
+3. Ik zou het nog iets slimmer aanpakken
+Mijn voorkeur zou zijn om niet zomaar ieder uur een willekeurige spot uit te zenden, maar bijvoorbeeld:
+
+Alleen nieuwe DX-spots.
+
+Alleen bepaalde banden (bijvoorbeeld 20 en 40 meter).
+
+Alleen spots uit Europa of juist buiten Europa.
+
+Maximaal 2 à 3 spots per aankondiging.
+
+Geen dubbele spots.
+
+Een gesproken melding met frequentie, callsign en DX-land.
+
+Zo wordt jouw node ook een soort lokale DX-informatiedienst.
+
+Let wel op dat de uitzendingen de reguliere radioverbindingen niet hinderen en voldoen aan de Nederlandse amateurreglementen.
+
+4. Ik heb drie vragen voordat we dit gaan bouwen
+1. Welk DX-cluster gebruik je?
+
+Bijvoorbeeld:
+
+DXSpider
+
+VE7CC
+
+DX Summit
+
+Een ander cluster
+
+2. Hoe wil je de spots horen?
+
+Iedere nieuwe spot direct omroepen.
+
+Ieder kwartier de laatste interessante spots.
+
+Ieder uur een overzicht, gelijktijdig met je bestaande WIRES-X-aankondiging.
+
+3. Mag er een apart klein Windows-programma op de pc draaien?
+
+Dat zou mijn voorkeur hebben. Dan hoeven we de WIRES-X-software zelf niet aan te passen.
+
+Met deze informatie kan ik een oplossing voor jouw bestaande combinatie van WIRES-X, HRI-200 en FT-8900 uitwerken, waarbij je huidige node gewoon blijft functioneren.73!
+
+Ik gebruik https://wwbota.net/cluster/ om alleen bunker spots te lezen. Ik wil ieder nieuwe spot direct omroepen. En ja er mag zeker apart een klein programmatje draaien op de PC.
+
+Perfect! Dan kunnen we een mooie uitbreiding maken voor jouw bestaande PA3EFR-WIRES-X-node.
+
+Ik zou hiervoor een klein zelfstandig Windows-programma maken dat op de achtergrond draait. Het programma leest uitsluitend de Bunker Spots van WWBOTA uit en zorgt ervoor dat iedere nieuwe spot automatisch wordt omgezet naar gesproken tekst.
+
+Het uitgangspunt:
+
+Er komt een nieuwe Bunker Spot binnen op WWBOTA.
+
+Het programma herkent de nieuwe spot.
+
+Het programma controleert of deze spot al eerder is aangekondigd.
+
+De computer maakt een Nederlandse of Engelse spraakmelding.
+
+De melding wordt via de bestaande HRI-200 en FT-8900 uitgezonden.
+
+Je hoeft dus niet aan je bestaande WIRES-X-configuratie te sleutelen.
+
+Een belangrijk detail over WIRES-X
+Ik heb de officiële Yaesu-handleiding gecontroleerd. De periodieke ID-functie met WAVE FILE kan een WAV-bestand afspelen, maar de intervalinstelling loopt van 5 tot 60 minuten. Dat is dus niet hetzelfde als direct uitzenden zodra een spot binnenkomt. 
+
+yaesu.com
++1
+
+De WWBOTA-clusterpagina heeft bovendien een Live Cluster met een instelling voor geluid bij nieuwe spots. Dat is een interessante aanwijzing dat we de live gegevens kunnen uitlezen. 
+
+WWBOTA
++1
+
+Zo zou ik het programma maken
+Voorgestelde uitvoering
+PA3EFR Bunker Spot Announcer
+
+Automatisch starten met Windows.
+
+Live Bunker Spots uitlezen.
+
+Nieuwe spots direct herkennen.
+
+Callsign, frequentie, mode en bunkerreferentie uitspreken.
+
+Dubbele meldingen voorkomen.
+
+Een logboek bijhouden.
+
+Een aan/uit-knop voor de uitzending.
+
+Een testknop om de spraak te beluisteren.
+
+Bijvoorbeeld:
+
+Attention please. New Bunker on the Air spot. Station Golf Bravo Four Alpha Bravo Charlie, operating on seven megahertz, SSB, bunker reference Bravo Golf zero one two three.
+
+De laatste technische stap is het automatisch aanbieden van de spraak aan de zender via de HRI-200/WIRES-X. Daarvoor wil ik eerst vaststellen welke audio- en zendbesturing we betrouwbaar kunnen gebruiken. Ik wil niet dat we jouw bestaande node beschadigen of de normale verbinding onderbreken.
+
+Nog twee technische vragen
+1. Welke Windows-versie draait op jouw WIRES-X-pc?
+
+Windows 10
+
+Windows 11
+
+2. Hoe heb je momenteel de aankondiging van PA3EFR ingesteld?
+
+Is dat via:
+
+De WIRES-X-instelling Sound settings → ID → VOICE?
+
+Een eigen WAV-bestand via Sound settings → ID → WAVE FILE?
+
+Een andere instelling?
+
+Als ik dat weet, kunnen we de architectuur definitief bepalen. Mijn voorkeur is een klein zelfstandig Windows-programma, specifiek gemaakt voor jouw PA3EFR-node, zonder wijzigingen aan de bestaande WIRES-X-software. 73!
+
+Er draait Windows11 Pro. De huidige soundsettings zijn VOICE. We moeten kijken of we kunnen forceren dat een nieuw spot geforceerd uitgezonden wordt.
+Dat is precies de technische uitdaging die we moeten oplossen. Met Windows 11 Pro en de huidige instelling Sound settings → ID → VOICE zou ik de bestaande periodieke aankondiging ongemoeid laten.
+
+Mijn voorstel is om de nieuwe Bunker Spot Announcer rechtstreeks een TX-aanvraag aan WIRES-X te laten geven, zodra een nieuwe spot binnenkomt.
+
+Er zijn daarbij twee mogelijkheden:
+
+WIRES-X kan op een of andere manier extern opdracht krijgen om een aankondiging uit te zenden.
+
+Als WIRES-X geen externe zendopdracht ondersteunt, gebruiken we een aparte audioverbinding en een gecontroleerde PTT-aansturing via de bestaande radio-interface.
+
+De tweede mogelijkheid is een alternatief, maar we moeten eerst onderzoeken of de eerste haalbaar is.
+
+Wat ik in de handleiding heb gevonden
+Er is een interessante mogelijkheid. In de WIRES-X-software bestaat bij de ID-instellingen een knop [Test]. Volgens de Yaesu-handleiding start deze een testuitzending met de ingestelde audio. De knop [Stop] beëindigt die uitzending. 
+
+ManualsLib
+
+Dat biedt een aanknopingspunt voor een eerste experiment:
+
+We laten WIRES-X op VOICE staan.
+
+We onderzoeken of de gesproken ID-tekst tijdelijk aangepast kan worden.
+
+We testen of de knop Test vanuit een extern programma aangestuurd kan worden.
+
+Als dat werkt, kunnen we mogelijk iedere nieuwe spot direct laten omroepen.
+
+Er is overigens geen gedocumenteerde externe API voor deze functie gevonden. We moeten dus eerst praktisch testen of Windows-besturing van de WIRES-X-interface betrouwbaar werkt.
+
+Mijn voorstel voor de eerste test
+Ik wil graag één ding van je weten:
+
+Kun je in WIRES-X naar Settings → Sound settings gaan en daarvan een screenshot maken?
+
+Ik wil vooral zien welke velden en knoppen je precies hebt bij de huidige VOICE-instelling.
+
+Daarna kunnen we een kleine proef bouwen die één testmelding uitzendt, bijvoorbeeld:
+
+"PA3EFR DX Information. New Bunker spot. Frequency seven megahertz."
+
+Mijn doel: de bestaande HRI-200 als zendinterface blijven gebruiken, zonder een tweede PTT-schakeling of extra audiokabels als dat niet nodig is.
+
+Als dit lukt, bouwen we daarna de automatische WWBOTA-koppeling. 73!
+
+image(2).webp
+Mooi, deze screenshot geeft ons precies de informatie die we nodig hebben!
+
+Ik zie het volgende in jouw WIRES-X-configuratie:
+
+Instelling
+
+Huidige waarde
+
+Connect response
+
+CW
+
+ID
+
+VOICE
+
+ID-interval
+
+60 minuten
+
+Spraakengine
+
+Microsoft Zira Desktop
+
+WAV-bestand
+
+D:\converted_ID_PA3EFR.wav (niet actief geselecteerd)
+
+Er valt mij vooral iets op: je gebruikt de ingebouwde tekst-naar-spraakfunctie van Microsoft Zira. Dat is gunstig, want we hoeven voor de spraakgeneratie niet direct een aparte TTS-engine te installeren.
+
+Ik zou de bestaande VOICE-ID absoluut behouden. We gaan proberen een afzonderlijke aankondiging te starten zonder de normale WIRES-X-ID te verstoren.
+
+Een belangrijke ontdekking
+Volgens de Yaesu-handleiding heeft de ID-sectie een eigen knop [Test]. Die verstuurt een eenmalige testuitzending volgens de geselecteerde instelling.
+
+Er is wel een beperking: bij VOICE spreekt WIRES-X vaste statusmeldingen uit, zoals de node-identificatie en verbindingsstatus. Je kunt daar niet zomaar een willekeurige DX-spot als tekst invoeren. 
+
+yaesu.com
++1
+
+Daarom zie ik twee routes:
+
+Methode
+
+Voordeel
+
+Nadeel
+
+WIRES-X Test + dynamisch WAV
+
+Gebruikt de bestaande HRI-200
+
+Vereist omschakeling naar WAVE FILE
+
+Eigen audio + PTT-besturing
+
+Volledige controle over iedere spot
+
+Vereist aparte zendbesturing
+
+Mijn voorkeur is eerst de eerste methode onderzoeken, omdat die mogelijk zonder extra hardware kan.
+
+Eerste praktijktest
+Ik wil je vragen één kleine test uit te voeren.
+
+Zorg dat WIRES-X niet verbonden is met een andere node of room.
+
+Open ditzelfde Sound settings-scherm.
+
+Klik bij ID (waar nu VOICE geselecteerd staat) op Test.
+
+Luister of je de normale WIRES-X-spraakmelding via de FT-8900 hoort.
+
+Verander verder niets aan de instellingen.
+
+Waarom deze test?
+
+We weten dan zeker dat we de eenmalige zendfunctie via de HRI-200 kunnen gebruiken.
+
+Daarna kunnen we onderzoeken of we een tijdelijk WAV-bestand kunnen aanbieden en de testuitzending automatisch kunnen starten, terwijl de normale periodieke aankondiging behouden blijft.
+
+Dat is de oplossing die ik voor PA3EFR wil realiseren.
+
+73!
+
+Ja, dat lukt. Ik heb een eigen WAV geleselcteerd, op TEST gedrukt en dat kwam netjes via de FT8900 op een separate ontvanger.
+Fantastisch! Dan hebben we een belangrijke technische hobbel genomen. HRI-200 zendpad getest
+
+We weten nu dat:
+
+De HRI-200 een handmatig gestarte WAV-aankondiging correct doorgeeft.
+
+De FT-8900 de audio netjes uitzendt.
+
+We geen extra audio-interface nodig lijken te hebben.
+
+Nu komt de belangrijkste test: kunnen we WIRES-X een steeds wisselend WAV-bestand laten uitzenden zonder de software opnieuw te starten?
+
+Volgende test: dynamisch WAV-bestand
+Ik wil dit graag eerst uitproberen voordat we het programma gaan bouwen.
+
+Maak op je pc een aparte map:
+C:\PA3EFR_Bunker\
+
+Zet daarin een WAV-bestand met de naam:
+BunkerSpot.wav
+
+Selecteer dit bestand bij Sound settings → ID → WAVE FILE.
+
+Klik op OK en controleer of het bestand met Test wordt uitgezonden.
+
+Laat WIRES-X gewoon draaien.
+
+Vervang vervolgens de inhoud van BunkerSpot.wav door een andere gesproken melding, met exact dezelfde bestandsnaam.
+
+Open opnieuw Sound settings en klik op Test.
+
+Wat willen we vaststellen?
+
+WIRES-X speelt de nieuwe WAV direct af.
+
+WIRES-X speelt nog de oude WAV af.
+
+Als de nieuwe WAV wordt afgespeeld, hebben we een heel eenvoudige oplossing: ons programma maakt bij iedere nieuwe WWBOTA-spot een nieuw WAV-bestand en activeert vervolgens de Test-uitzending.
+
+Als dat niet werkt, onderzoeken we een alternatieve manier om de testfunctie aan te sturen.
+
+Laat me weten wat deze test oplevert. Daarna kunnen we daadwerkelijk beginnen met het bouwen van de PA3EFR Bunker Spot Announcer voor Windows 11. 73!
+
+Ja, dat werkt. De nieuwe wordt afgespeeld.
+Geweldig! Dan hebben we de belangrijkste technische proef geslaagd. We kunnen nu een WAV-bestand tijdens het draaien van WIRES-X vervangen en de nieuwe inhoud direct via de HRI-200 laten uitzenden.
+
+Dat betekent dat we geen ingewikkelde audio-injectie nodig hebben.
+
+Dynamische WAV-uitzending werkt
+De oplossing voor PA3EFR
+Ik stel voor dat we een klein Windows-programma maken met de naam PA3EFR Bunker Spot Announcer.
+
+De werking wordt:
+
+WWBOTA uitlezen
+
+Nieuwe Bunker Spots automatisch herkennen.
+
+Spraak maken
+
+Een WAV-bestand genereren met callsign, frequentie en bunkerreferentie.
+
+WAV vervangen
+
+Het bestaande aankondigingsbestand bijwerken.
+
+WIRES-X bedienen
+
+De WAVE FILE-testuitzending starten en daarna de normale VOICE-instelling herstellen.
+
+Volgende spot
+
+Klaarstaan voor de volgende nieuwe spot.
+
+Nog één belangrijk aandachtspunt
+Er is iets wat we goed moeten oplossen: jouw normale WIRES-X-aankondiging staat op VOICE. Als we de ID permanent op WAVE FILE zetten, verliezen we die bestaande gesproken aankondiging.
+
+Daarom wil ik het programma zo maken dat het tijdelijk:
+
+De ID-instelling omschakelt naar WAVE FILE.
+
+De nieuwe spot uitzendt met Test.
+
+De instelling onmiddellijk terugzet naar VOICE.
+
+De normale aankondiging van PA3EFR intact laat.
+
+Dit kunnen we met Windows-interfaceautomatisering onderzoeken.
+
+De WWBOTA-website heeft overigens een Live Cluster met de velden Status, Callsign, Mode, Frequency en Bunker. Ook is er een instelling voor meldingen bij nieuwe spots. 
+
+WWBOTA
++1
+
+Nog één keuze voor het programma
+Hoe wil je dat de spot wordt uitgesproken?
+
+Mijn voorstel:
+
+Attention. New WWBOTA Bunker spot.
+Station M0ABC.
+Frequency 7.144 megahertz.
+Mode SSB.
+Bunker reference B slash G 1234.
+
+Wil je de aankondiging in het Engels (zoals hierboven) of in het Nederlands?
+
+Daarna kunnen we beginnen met de eerste Windows 11-versie, eerst met ontvangst en spraak, en vervolgens met de automatische uitzending.
+
+Attention. New WWBOTA Bunker spot.
+Station M0ABC.
+Frequency 7.144 megahertz.
+
+Alleen deze regels. En ik vind het niet nodig om VOICE te schakelen, hij mag op WAV blijven staan. Wat we wel kunnen inbakken is om elk vol uur een wav-file laten horen met de melding: this is Wires-X node PA3EFR The time is .... en dan het tijdstip van dat moment.
+Helemaal duidelijk. Dan maken we het programma eenvoudiger. We laten WIRES-X permanent op WAVE FILE staan. Dat is eigenlijk een betere oplossing.
+
+Ik neem de volgende instellingen als uitgangspunt voor de PA3EFR Bunker Spot Announcer.
+
+1. Nieuwe Bunker Spot: direct uitzenden
+De gesproken tekst wordt exact beperkt tot deze drie regels:
+
+Automatische spotmelding
+Attention. New WWBOTA Bunker spot.
+
+Station M0ABC.
+
+Frequency 7.144 megahertz.
+
+Geen mode, geen bunkerreferentie en geen aanvullende informatie.
+
+Iedere nieuwe spot wordt één keer aangekondigd. Dubbele spots worden genegeerd.
+
+2. Elk heel uur: tijd- en node-aankondiging
+Ook dit bouwen we in.
+
+Ieder heel uur
+This is WIRES-X node PA3EFR.
+
+The time is sixteen hundred hours.
+
+Voorbeeld; het daadwerkelijke tijdstip wordt automatisch ingevuld.
+De tijd wordt uit de Windows 11-systeemklok gehaald. We gebruiken de lokale Nederlandse tijd, inclusief zomer- en wintertijd.
+
+3. Zo werkt de software op de achtergrond
+WWBOTA Live Cluster
+
+Nieuwe Bunker Spots uitlezen
+PA3EFR Announcer
+
+Spraak genereren en aankondigingen plannen
+BunkerSpot.wav
+
+Steeds opnieuw overschreven
+WIRES-X → HRI-200 → FT-8900
+
+Automatische uitzending
+Er is één technisch aandachtspunt: WIRES-X gebruikt één geselecteerd WAV-bestand voor de ID. We laten ons programma daarom alle aankondigingen in een wachtrij zetten en steeds hetzelfde bestand bijwerken.
+
+Ik wil ook voorkomen dat de automatische 60-minuten-ID en onze eigen uuraankondiging elkaar dubbel uitzenden. Dat lossen we op door de timing centraal in ons programma te regelen en de automatische intervalfunctie daarop af te stemmen. Dat moeten we nog even praktisch testen.
+
+4. Het bedieningsscherm
+Ik stel een klein overzichtelijk venster voor:
+
+Status: verbonden met WWBOTA.
+
+Laatst ontvangen Bunker Spot.
+
+Laatst uitgezonden spot.
+
+Volgende uuraankondiging.
+
+Schakelaar automatische uitzending AAN/UIT.
+
+Knop TEST SPOT.
+
+Knop TEST UURAANKONDIGING.
+
+Logboek van alle uitzendingen.
+
+Nog één keuze voordat ik de software ga opbouwen:
+
+Wil je dat werkelijk iedere nieuwe Bunker Spot wordt omgeroepen, ongeacht de frequentie, of wil je alleen spots op HF (bijvoorbeeld 160 t/m 10 meter)?
+
+Mijn uitgangspunt is verder dat we alle nieuwe spots aankondigen en niets filteren. 73!
+
+Ik wil alleen spots op 40 meter. En QRT spots worden niet omgeroepen. In plaats van Attention. New WWBOTA Bunker spot.
+Station M0ABC.
+Frequency 7.144 megahertz.
+
+
+wil ik graag dat je een tweetal tonen laat horen (700 en 1200 hz, binnen 1 seconde) en daarna de text Station M0ABC.
+Frequency 7.144
+
+Prima! Dan wordt het een echte DX-waarschuwing in plaats van een gesproken standaardmelding. Ik pas het ontwerp aan.
+
+Definitieve spotselectie
+Alleen 40 meter.
+
+Alleen nieuwe Bunker Spots.
+
+QRT-spots worden volledig genegeerd.
+
+Iedere geldige spot wordt maximaal één keer aangekondigd.
+
+Geen andere banden en geen aanvullende gesproken introductie.
+
+Geluidssignaal en gesproken melding
+Voor iedere geldige spot:
+
+1. Voorafgaand geluidssignaal
+
+1 seconde
+700 Hz
+Eerste toon
+1200 Hz
+Tweede toon
+Twee opeenvolgende tonen binnen één seconde, gevolgd door de gesproken melding.
+
+2. Spraakmelding
+
+Station M0ABC.
+
+Frequency 7.144.
+
+De frequentie wordt dynamisch ingevuld vanuit de clusterinformatie. We spreken dus niet langer 'megahertz' uit.
+
+3. Filterregels
+De software krijgt deze filters:
+
+Voorwaarde
+
+Actie
+
+Frequentie 7.000–7.200 MHz
+
+Toestaan
+
+Andere frequentie
+
+Negeren
+
+Status QRT
+
+Negeren
+
+Info bevat QRT
+
+Negeren
+
+Nieuwe geldige spot
+
+Uitzenden
+
+Reeds aangekondigde spot
+
+Negeren
+
+De WWBOTA-cluster bevat onder andere de velden Status, Callsign, Frequency en Info. Daarmee kunnen we deze selectie uitvoeren. 
+
+WWBOTA
++1
+
+4. Geluidsopbouw
+Mijn voorstel is:
+
+700 Hz gedurende 450 ms.
+
+1200 Hz gedurende 450 ms.
+
+Eventueel 100 ms stilte.
+
+Daarna de gesproken callsign en frequentie.
+
+Zo blijft het complete signaal binnen één seconde.
+
+5. Nog een laatste technische afspraak
+Voor de uuraankondiging behouden we:
+
+"This is WIRES-X node PA3EFR. The time is HH hundred hours."
+
+Bijvoorbeeld: "The time is seventeen hundred hours."
+
+De uuraankondiging krijgt voorrang boven een spot die op hetzelfde moment binnenkomt. Zo voorkomen we dat twee uitzendingen door elkaar lopen.
+
+Wat mij betreft ligt hiermee het ontwerp vast. De volgende stap is het bouwen van de Windows 11-applicatie, inclusief de WWBOTA-uitlezing, WAV-generatie, zendbesturing en een bedieningsvenster.
+
+We moeten bij de bouw nog wel de exacte manier vaststellen waarop we de WIRES-X-testuitzending betrouwbaar automatisch starten.
+
+Ja, nog wel een aanvulling: de mode van de spots die we gebruiken is uitsluitend SSB
+Prima, toegevoegd! De spotselectie voor PA3EFR wordt dus nog specifieker.
+
+Definitieve filterinstellingen
+Filter
+
+Voorwaarde
+
+Band
+
+Alleen 40 meter
+
+Frequentie
+
+7.000–7.200 MHz
+
+Mode
+
+Alleen SSB
+
+QRT
+
+Altijd negeren
+
+Dubbele spots
+
+Niet opnieuw uitzenden
+
+Definitieve uitzending
+Toon 700 Hz – 450 ms.
+
+Toon 1200 Hz – 450 ms.
+
+Station M0ABC.
+
+Frequency 7.144.
+
+De uuraankondiging blijft daarnaast ieder heel uur:
+
+"This is WIRES-X node PA3EFR. The time is seventeen hundred hours."
+
+Nog een technisch detail: we controleren de mode op de exacte SSB-aanduiding zoals WWBOTA die aanlevert. Andere modes, zoals CW, FT8 en FM, worden uitgesloten.
+
+Daarmee is het functionele ontwerp compleet. 73!
+
+Ja, ga maar bouwen. Het mag in Python, want daar ben ik los op.
+Prima! We bouwen dit als een zelfstandige Python-app voor Windows 11 Pro: PA3EFR Bunker Spot Announcer.
+
+Ik neem de filters en spraak precies zo over:
+
+Alleen 40 meter, 7.000–7.200 MHz, SSB.
+
+QRT-spots overslaan.
+
+Iedere nieuwe geldige spot maar één keer aankondigen.
+
+Eerst twee tonen (700 en 1200 Hz, samen korter dan één seconde).
+
+Daarna uitsluitend: “Station [callsign]. Frequency [frequentie].”
+
+Elk heel uur: “This is WIRES-X node PA3EFR. The time is [tijd].”
+
+Eén zendwachtrij, zodat aankondigingen elkaar nooit overlappen. Het uursignaal krijgt voorrang.
+
+Ik wil twee technische zaken eerst verifiëren voordat ik de code vastleg: hoe WWBOTA de spots daadwerkelijk aanbiedt, en hoe we de WIRES-X-knop Test betrouwbaar vanuit Python kunnen activeren. Die laatste stap mag niet op een gok berusten.
+
+Ik heb de WWBOTA-clusterpagina bekeken. De live tabel heeft inderdaad de velden Status, Callsign, Mode, Frequency, Bunker en Info; de frequentie wordt in MHz ingevoerd. Dat geeft ons een bruikbaar uitgangspunt voor de filters. De pagina toont ook dat de cluster live verbinding maakt, dus ik wil de onderliggende gegevensstroom gebruiken in plaats van de zichtbare tabel steeds uit te lezen. 
+
+WWBOTA
+
+Er is één belangrijk detail gevonden: de WWBOTA-archiefweergave laat zien dat QRT zowel als Status als in het tekstveld Info kan voorkomen. Ik zal dus op beide controleren, zodat een spot met bijvoorbeeld QRT in de opmerking niet alsnog wordt uitgezonden. 
+
+WWBOTA
+
+Voor de eerste versie stel ik voor de live clusterpagina in een ingebouwde browser te volgen. Ik heb nog geen betrouwbare, officiële publieke live-API kunnen bevestigen; ik wil daarom niet bouwen op een onbevestigd endpoint.
+
+Nog twee praktische gegevens voordat ik de app op jouw installatie kan afstemmen:
+
+Wat is het volledige pad en de bestandsnaam van het WAV-bestand dat nu in WIRES-X is geselecteerd? Bijvoorbeeld D:\WIRES-X\PA3EFR.wav.
+
+Wil je dat ik het ingebouwde WIRES-X ID-interval op 60 minuten laat staan, of mag de Python-app de uuraankondiging volledig zelf verzorgen en zetten we dat interval uit?
+
+Daarna kan ik de eerste Python-versie met instellingenvenster, spotmonitor, spraakgenerator, wachtrij en logboek opzetten. De automatische bediening van Test neem ik pas als gereed aan nadat we die op jouw WIRES-X-venster hebben kunnen testen.
+
+C:\PA3EFR_Bunker\spot.wav en de python app mag de interval zelf verzorgen.

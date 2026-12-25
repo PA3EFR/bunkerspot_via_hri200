@@ -1,0 +1,35 @@
+{
+  "api_url": "https://api.wwbota.org/spots/?age=1",
+  "node": "PA3EFR",
+  "freq_min": 7,
+  "freq_max": 7.2,
+  "modes": [
+    "SSB"
+  ],
+  "stem": "Microsoft Zira Desktop",
+  "spreeksnelheid": -1,
+  "fonetisch": false,
+  "volume": 0.4,
+  "voorloop_sec": 0.3,
+  "max_leeftijd_min": 10,
+  "herhaal_blok_uren": 4,
+  "marge_na_uitzending_sec": 2,
+  "wacht_na_ontkoppelen_sec": 2,
+  "room_id": "",
+  "automatisch": true,
+  "knop_test": {
+    "venster": "Settings",
+    "klasse": "Button",
+    "id": 1292,
+    "nr": 0,
+    "tekst": "Test"
+  },
+  "knop_stop": null,
+  "wav_formaat": [
+    22050,
+    1,
+    1
+  ],
+  "verbind_pogingen": 6,
+  "pauze_verbinden_sec": 5
+}
