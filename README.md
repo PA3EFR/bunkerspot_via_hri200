@@ -107,18 +107,6 @@ Controleer na het starten altijd of de spot correct is aangekomen.
 - Controleer of WIRES-X actief is en correct is ingelogd.
 - Herstart zowel de HRI-200 als het script.
 
-## Projectstructuur
-
-```text
-bunkerspot_via_hri200/
-├── bunkerspot.py          # Hoofdscript
-├── config.example.ini     # Voorbeeldconfiguratie
-├── requirements.txt       # Python-afhankelijkheden
-├── README.md              # Deze uitleg
-└── ...
-```
-
-Pas de bestandsnamen aan op de werkelijke inhoud van de repository.
 
 ## Bijdragen
 
